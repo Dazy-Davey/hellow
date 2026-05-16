@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *, ::before, ::after {
+    @apply transition-colors duration-300;
+  }
+}

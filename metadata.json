@@ -1,0 +1,6 @@
+{
+  "name": "TaskMaster To-Do",
+  "description": "Interactive To-Do List App with theme switching, random task picker, and sound effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

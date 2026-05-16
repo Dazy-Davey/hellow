@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskMaster To-Do</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+
+      const theme = localStorage.getItem('tm-theme') || 'light';
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    </script>
+  </head>
+  <body class="bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 transition-colors duration-300 min-h-screen">
+    <div id="app" class="p-4 md:p-8 lg:p-12">
+      <div class="max-w-4xl mx-auto">
+
+        <header class="flex justify-between items-center mb-10">
+          <div class="flex items-center gap-3">
+            <div class="bg-indigo-600 p-2.5 rounded-xl text-white shadow-lg shadow-indigo-500/20">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <div>
+              <h1 class="text-3xl font-black tracking-tight uppercase italic">TO-DO LIST</h1>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <button 
+              id="theme-toggle"
+              class="p-2.5 rounded-xl bg-white dark:bg-neutral-900 shadow-sm border border-neutral-200 dark:border-neutral-800 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all group relative w-10 h-10 flex items-center justify-center"
+              title="Toggle Theme"
+            >
+              <i data-lucide="moon" class="absolute transition-all duration-300 transform scale-100 dark:scale-0 dark:opacity-0"></i>
+              <i data-lucide="sun" class="absolute transition-all duration-300 transform scale-0 opacity-0 dark:scale-100 dark:opacity-100"></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="mb-12 bg-white dark:bg-neutral-900 p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-sm">
+          <div class="flex flex-col sm:flex-row gap-4">
+            <input
+              id="task-input"
+              type="text"
+              placeholder="What needs to be done?"
+              class="flex-1 bg-neutral-50 dark:bg-neutral-800 border-2 border-transparent rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 transition-all"
+            />
+            <div class="flex gap-2">
+              <select id="category-input" class="bg-neutral-50 dark:bg-neutral-800 border-2 border-transparent rounded-xl px-3 py-3 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 font-medium cursor-pointer">
+                <option value="school">🏫 School</option>
+                <option value="house">🏠 House</option>
+                <option value="activities">🏃 Activities</option>
+              </select>
+              <button
+                id="add-task-btn"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20 active:scale-95 flex items-center gap-2 whitespace-nowrap"
+              >
+                <i data-lucide="plus"></i>
+                <span>Add Task</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2 mb-4 px-2">
+              <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+              <h2 class="font-bold uppercase tracking-widest text-sm text-neutral-500">School</h2>
+            </div>
+            <div id="school-list" class="space-y-3 min-h-[100px]"></div>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2 mb-4 px-2">
+              <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+              <h2 class="font-bold uppercase tracking-widest text-sm text-neutral-500">House</h2>
+            </div>
+            <div id="house-list" class="space-y-3 min-h-[100px]"></div>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2 mb-4 px-2">
+              <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+              <h2 class="font-bold uppercase tracking-widest text-sm text-neutral-500">Activities</h2>
+            </div>
+            <div id="activities-list" class="space-y-3 min-h-[100px]"></div>
+          </div>
+
+        </div>
+
+        <div id="empty-state" class="hidden mt-12 text-center py-20 border-2 border-dashed border-neutral-200 dark:border-neutral-800 rounded-3xl">
+          <div class="text-neutral-300 dark:text-neutral-700 mb-4 flex justify-center">
+            <i data-lucide="layout-grid" size="64" stroke-width="1"></i>
+          </div>
+          <p class="text-neutral-500 font-medium">Your task log is empty.</p>
+        </div>
+
+        <div id="global-controls" class="mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-800 flex justify-between items-center text-sm">
+           <p id="task-stats" class="font-semibold text-neutral-400">0 of 0 tasks completed</p>
+           <button id="random-picker-btn" class="flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors">
+              <i data-lucide="dices"></i>
+              Quick Selection
+           </button>
+        </div>
+
+
+        <footer class="mt-20 text-center text-[10px] uppercase tracking-widest text-neutral-400 space-y-2 opacity-50">
+          <p>INTE1083 Development Protocol 2026</p>
+          <p>© TO-DO LIST Core Systems</p>
+        </footer>
+      </div>
+    </div>
+
+
+    <div class="fixed bottom-6 right-6 text-indigo-600/30">
+      <i data-lucide="star" fill="currentColor"></i>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
